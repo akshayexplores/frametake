@@ -38,11 +38,11 @@ if ! xcrun notarytool submit "$submission" --keychain-profile "$FRAMETAKE_NOTARY
     exit 1
   fi
 fi
-status="$(plutil -extract status raw "$output/notarization.json")"
-if [[ "$status" != Accepted ]]; then
+notary_status="$(plutil -extract status raw "$output/notarization.json")"
+if [[ "$notary_status" != Accepted ]]; then
   id="$(plutil -extract id raw "$output/notarization.json")"
   xcrun notarytool log "$id" --keychain-profile "$FRAMETAKE_NOTARY_PROFILE" "$output/notarization-log.json"
-  print -u2 "Apple notarization returned $status. See $output/notarization-log.json"
+  print -u2 "Apple notarization returned $notary_status. See $output/notarization-log.json"
   exit 1
 fi
 xcrun stapler staple "$app"
